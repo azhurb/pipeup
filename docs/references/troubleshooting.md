@@ -65,6 +65,22 @@ Check these in order:
 
 Nothing is lost when an edit fails: the selection is left untouched and the error is surfaced. The raw transcript is never pasted over selected text.
 
+## OpenCode shows `[Pasted ~N lines]` after a dictation
+
+OpenCode's terminal UI can show long pastes as a line-count placeholder, including when OpenCode runs inside Herdr. OpenCode keeps the pasted text and expands the placeholder when you submit the prompt.
+
+To see the text before submitting, set `prompt.paste` to `full` in [OpenCode's CLI settings](https://opencode.ai/docs/cli/config#input). Merge this into `~/.config/opencode/cli.json` alongside your existing settings:
+
+```json
+{
+  "prompt": {
+    "paste": "full"
+  }
+}
+```
+
+OpenCode reloads valid edits while it runs. If words are still missing from the visible draft, compare it with the raw and polished text in Pipeup History, if history is enabled.
+
 ## "The capsule showed an error I couldn't read"
 
 Provider failures are reported as `<stage>: <reason>` - the stage says which step failed, which matters when STT and the LLM are different providers with separate quotas (the recommended Groq + Google pairing, for instance). `Speech` is transcription, `Polish` is the AI rewrite of a dictation, `Edit` is a selected-text rewrite.

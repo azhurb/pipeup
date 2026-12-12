@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 Pipeup originated as a fork of [Tover0314/opentypeless](https://github.com/tover0314-w/opentypeless). The entry for `0.1.0` describes the upstream baseline; `0.2.0` is the fork's first release, marking the BYOK-only direction and the changes listed below.
 
+## [0.9.8] - 2026-12-12
+
+### Documentation
+
+- Added [instructions for showing the full dictation in OpenCode](docs/references/troubleshooting.md#opencode-shows-pasted-n-lines-after-a-dictation), including when OpenCode runs inside Herdr.
+
 ## [0.9.7] - 2026-10-30
 
 ### Changed
